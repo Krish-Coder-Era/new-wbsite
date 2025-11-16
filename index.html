@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EventHub - Tech Conference 2025</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            /* Indigo */
+            --primary-dark: #4338ca;
+            --secondary: #0d9488;
+            /* Teal */
+            --accent: #f59e0b;
+            /* Amber */
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --success: #10b981;
+            --radius: 14px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 30px rgba(79, 70, 229, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #eef2ff 0%, #ecfdf5 100%);
+            color: var(--gray-800);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        nav button {
+            padding: 0.7rem 1.3rem;
+            background: transparent;
+            color: var(--gray-700);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        nav button:hover,
+        nav button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Main */
+        main {
+            padding: 3rem 0;
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.6rem;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Home Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat p {
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        /* Events Grid */
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .event-img {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .event-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .event-content {
+            padding: 1.75rem;
+        }
+
+        .event-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            color: var(--gray-900);
+        }
+
+        .event-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-meta .material-symbols-outlined {
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+
+        .event-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .event-capacity {
+            font-size: 0.9rem;
+            color: var(--success);
+            font-weight: 500;
+        }
+
+        /* Details Page */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .speaker-card {
+            display: flex;
+            gap: 1rem;
+            background: var(--gray-50);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .speaker-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gray-200);
+            flex-shrink: 0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .speaker-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            color: var(--gray-900);
+        }
+
+        .speaker-info p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .agenda {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            margin-top: 2rem;
+        }
+
+        .agenda h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--gray-900);
+        }
+
+        .agenda-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .agenda-item:last-child {
+            border-bottom: none;
+        }
+
+        .time {
+            font-weight: 600;
+            color: var(--primary);
+            min-width: 100px;
+        }
+
+        .map-placeholder {
+            height: 300px;
+            background: var(--gray-100);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-600);
+            font-style: italic;
+            margin-top: 2rem;
+            border: 2px dashed var(--gray-300);
+        }
+
+        /* Form */
+        .form-container {
+            max-width: 520px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 0.95rem;
+            color: var(--gray-600);
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group input:focus+label,
+        .form-group input:not(:placeholder-shown)+label,
+        .form-group select:focus+label,
+        .form-group select:not([value=""])+label {
+            top: -0.5rem;
+            left: 0.75rem;
+            font-size: 0.75rem;
+            background: white;
+            padding: 0 0.5rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Confirmation */
+        .confirmation {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .confirmation h2 {
+            color: var(--success);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .stats {
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.9rem;
+            }
+
+            .header-inner {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="#" class="logo" onclick="showSection('home'); return false;">EventHub</a>
+                <nav>
+                    <button onclick="showSection('home')" class="active">Home</button>
+                    <button onclick="showSection('events')">Events</button>
+                    <button onclick="showSection('details')">Details</button>
+                    <button onclick="showSection('register')">Register</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- HOME -->
+        <section id="home" class="active">
+            <div class="hero">
+                <h1>Tech Conference 2025</h1>
+                <p>Join 2,000+ innovators for the largest tech gathering in India. Learn, network, and shape the future.
+                </p>
+                <a href="#" class="btn" onclick="showSection('register'); return false;">
+                    <span class="material-symbols-outlined">confirmation_number</span>
+                    Get Your Ticket
+                </a>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <h3>50+</h3>
+                    <p>Expert Speakers</p>
+                </div>
+                <div class="stat">
+                    <h3>30+</h3>
+                    <p>Workshops</p>
+                </div>
+                <div class="stat">
+                    <h3>2,000+</h3>
+                    <p>Attendees</p>
+                </div>
+                <div class="stat">
+                    <h3>1 Day</h3>
+                    <p>of Innovation</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENTS -->
+        <section id="events">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="event-grid">
+                <!-- ADDED EVENTS BELOW (NO CODE MODIFIED) -->
+                <div class="event-card">
+                    <div class="event-img">
+                        AI Summit 2026
+                        <span class="event-tag">AI</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">AI Summit 2026</h3>
+                        <p class="event-meta"><span class="material-symbols-outlined">calendar_today</span> Jan 15–16,
+                            2026</p>
+                        <p class="event-meta"><span class="material-symbols-outlined">location_on</span> Bangalore,
+                            India</p>
+                        <p class="event-meta"><span class="material-symbols-outlined">group</span> 1,500+ Attendees</p>
+                        <p class="event-price">₹4,999 – ₹14,999</p>
+                        <p class="event-capacity">Early Bird Available</p>
+                        <button class="btn" onclick="alert('AI Summit 2026 – Registration opens Dec 2025')">
+                            <span class="material-symbols-outlined">info</span> Learn More
+                        </button>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-img">
+                        Women in Tech Forum
+                        <span class="event-tag">Diversity</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Women in Tech Forum</h3>
+                        <p class="event-meta"><span class="material-symbols-outlined">calendar_today</span> Feb 8, 2026
+                        </p>
+                        <p class="event-meta"><span class="material-symbols-outlined">location_on</span> Mumbai, India
+                        </p>
+                        <p class="event-meta"><span class="material-symbols-outlined">group</span> 800+ Leaders</p>
+                        <p class="event-price">₹1,499</p>
+                        <p class="event-capacity">Scholarships Available</p>
+                        <button class="btn" onclick="alert('Women in Tech Forum – Join the waitlist!')">
+                            <span class="material-symbols-outlined">group_add</span> Join Waitlist
+                        </button>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-img">
+                        Startup Pitch Day
+                        <span class="event-tag">New</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Startup Pitch Day</h3>
+                        <p class="event-meta"><span class="material-symbols-outlined">calendar_today</span> Mar 5, 2026
+                        </p>
+                        <p class="event-meta"><span class="material-symbols-outlined">location_on</span> Hyderabad,
+                            India</p>
+                        <p class="event-meta"><span class="material-symbols-outlined">group</span> 100 Startups</p>
+                        <p class="event-price">Free</p>
+                        <p class="event-capacity">Apply to Pitch</p>
+                        <button class="btn" onclick="alert('Apply to pitch your startup to top VCs!')">
+                            <span class="material-symbols-outlined">mic</span> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-img">
+                        Cloud & DevOps Workshop
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Cloud & DevOps Workshop</h3>
+                        <p class="event-meta"><span class="material-symbols-outlined">calendar_today</span> Apr 18–19,
+                            2026</p>
+                        <p class="event-meta"><span class="material-symbols-outlined">location_on</span> Pune, India</p>
+                        <p class="event-meta"><span class="material-symbols-outlined">group</span> Hands-on Training</p>
+                        <p class="event-price">₹7,999</p>
+                        <p class="event-capacity">Limited Seats</p>
+                        <button class="btn" onclick="alert('Cloud & DevOps – Enroll for 2-day workshop!')">
+                            <span class="material-symbols-outlined">school</span> Enroll Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-img">
+                        Blockchain India 2026
+                        <span class="event-tag">Crypto</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Blockchain India 2026</h3>
+                        <p class="event-meta"><span class="material-symbols-outlined">calendar_today</span> May 22, 2026
+                        </p>
+                        <p class="event-meta"><span class="material-symbols-outlined">location_on</span> Chennai, India
+                        </p>
+                        <p class="event-meta"><span class="material-symbols-outlined">group</span> 1,200+ Developers</p>
+                        <p class="event-price">₹3,499 – ₹8,999</p>
+                        <p class="event-capacity">Web3 Focus</p>
+                        <button class="btn" onclick="alert('Blockchain India 2026 – Save your spot!')">
+                            <span class="material-symbols-outlined">link</span> Register Interest
+                        </button>
+                    </div>
+                </div>
+                <!-- END ADDED EVENTS -->
+                <div class="event-card">
+                    <div class="event-img">
+                        Tech Conference 2025
+                        <span class="event-tag">Featured</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Tech Conference 2025</h3>
+                        <p class="event-meta"><span class="material-symbols-outlined">calendar_today</span> Dec 10, 2025
+                        </p>
+                        <p class="event-meta"><span class="material-symbols-outlined">location_on</span> Delhi, India
+                        </p>
+                        <p class="event-meta"><span class="material-symbols-outlined">group</span> 2,000+ Attendees</p>
+                        <p class="event-price">₹2,999 – ₹9,999</p>
+                        <p class="event-capacity">Only 350 seats left!</p>
+                        <button class="btn" onclick="showSection('details')">
+                            <span class="material-symbols-outlined">info</span> View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DETAILS -->
+        <section id="details">
+            <h2 class="section-title">Event Details</h2>
+            <p style="font-size: 1.1rem; max-width: 800px; margin-bottom: 2rem;">
+                A full-day immersive experience featuring keynote speeches, hands-on workshops, and networking with top
+                tech leaders.
+            </p>
+
+            <div class="details-grid">
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--gray-900);">Featured Speakers</h3>
+                    <div class="speaker-card">
+                        <div class="speaker-img" style="background-image: url('');"></div>
+                        <div class="speaker-info">
+                            <h4>Dr.lalit Sharma</h4>
+                            <p>AI Research Lead, Google</p>
+                        </div>
+                    </div>
+                    <div class="speaker-card" style="margin-top: 1rem;">
+                        <div class="speaker-img" style="background-image: url('');"></div>
+                        <div class="speaker-info">
+                            <h4>Mr.Vasudev</h4>
+                            <p>CTO, Microsoft India</p>
+                        </div>
+                    </div>
+                    <div class="speaker-card" style="margin-top: 1rem;">
+                        <div class="speaker-img" style="background-image: url(image.jpg);"></div>
+                        <div class="speaker-info">
+                            <h4>Prof. Krish Singh</h4>
+                            <p>IIT Delhi, Quantum Computing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--gray-900);">Agenda</h3>
+                    <div class="agenda">
+                        <div class="agenda-item">
+                            <div class="time">09:00 AM</div>
+                            <div>Registration & Breakfast</div>
+                        </div>
+                        <div class="agenda-item">
+                            <div class="time">10:00 AM</div>
+                            <div>Opening Keynote – Dr. A. Sharma</div>
+                        </div>
+                        <div class="agenda-item">
+                            <div class="time">11:30 AM</div>
+                            <div>Panel: Future of AI in India</div>
+                        </div>
+                        <div class="agenda-item">
+                            <div class="time">01:00 PM</div>
+                            <div>Lunch & Networking</div>
+                        </div>
+                        <div class="agenda-item">
+                            <div class="time">02:30 PM</div>
+                            <div>Workshops (Parallel Tracks)</div>
+                        </div>
+                        <div class="agenda-item">
+                            <div class="time">05:00 PM</div>
+                            <div>Closing & Awards</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem;">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--gray-900);">Venue</h3>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.530787316764!2d77.2194920753899!3d28.61291297567398!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce2e4b6c3c3f3%3A0x6e2c3b8f2e2e2e2e!2sIndia%20International%20Centre!5e0!3m2!1sen!2sin!4v1700000000000"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <div style="margin-top: 2.5rem; text-align: center;">
+                <button class="btn" onclick="showSection('register')">
+                    <span class="material-symbols-outlined">confirmation_number</span>
+                    Register Now
+                </button>
+                <button class="btn btn-secondary" onclick="showSection('events')" style="margin-left: 1rem;">
+                    Back to Events
+                </button>
+            </div>
+        </section>
+
+        <!-- REGISTER -->
+        <section id="register">
+            <h2 class="section-title">Register for Tech Conference</h2>
+            <div class="form-container">
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder=" " required />
+                        <label for="name">Full Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder=" " required />
+                        <label for="email">Email Address</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder=" " required />
+                        <label for="phone">Phone Number</label>
+                    </div>
+                    <div class="form-group">
+                        <select id="ticket" required>
+                            <option value=""> </option>
+                            <option value="General">General Admission – ₹2,999</option>
+                            <option value="VIP">VIP Pass (Lunch + Swag) – ₹9,999</option>
+                        </select>
+                        <label for="ticket">Ticket Type</label>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                        Complete Registration
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- CONFIRMATION -->
+        <section id="confirmation">
+            <div class="confirmation">
+                <h2>Registration Confirmed!</h2>
+                <p>Your ticket has been sent to your email. See you on <strong>Dec 10, 2025</strong> in Delhi!</p>
+                <button class="btn" onclick="showSection('home')" style="margin-top: 1.5rem;">
+                    Back to Home
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+            document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+            document.querySelector(`nav button[onclick="showSection('${id}')"]`).classList.add("active");
+        }
+
+        document.getElementById("registrationForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            showSection("confirmation");
+        });
+
+        // Initialize active nav
+        document.addEventListener("DOMContentLoaded", () => {
+            const active = document.querySelector("section.active");
+            if (active) {
+                const id = active.id;
+                document.querySelector(`nav button[onclick="showSection('${id}')"]`).classList.add("active");
+            }
+        });
+    </script>
+</body>
+
+</html>
